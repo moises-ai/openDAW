@@ -9,7 +9,6 @@ import {
 } from "@moises-ai/lib-std"
 import {dbToGain, ppqn, RenderQuantum} from "@moises-ai/lib-dsp"
 import {OfflineEngineRenderer, Project} from "@moises-ai/studio-core"
-import {WasmEngine} from "@moises-ai/studio-core-wasm"
 import {ShadertoyState} from "@/ui/shadertoy/ShadertoyState"
 import {ShadertoyRunner} from "@/ui/shadertoy/ShadertoyRunner"
 import {ShadertoyBox} from "@moises-ai/studio-boxes"
@@ -92,7 +91,7 @@ export namespace VideoRenderer {
                 toParts: (position: ppqn) => project.timelineBoxAdapter.signatureTrack.toParts(position)
             })
 
-            const renderer = await OfflineEngineRenderer.create(project, Option.None, sampleRate, WasmEngine.useForExports())
+            const renderer = await OfflineEngineRenderer.create(project, Option.None, sampleRate)
             renderer.play()
 
             const tempoMap = project.tempoMap

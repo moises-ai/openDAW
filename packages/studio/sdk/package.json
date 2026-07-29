@@ -1,6 +1,6 @@
 {
     "name": "@moises-ai/studio-sdk",
-    "version": "0.0.158",
+    "version": "0.0.163",
     "license": "LGPL-3.0-or-later",
     "type": "module",
     "publishConfig": {

@@ -1,7 +1,6 @@
 import "./main.sass"
 import workersUrl from "@moises-ai/studio-core/workers-main.js?worker&url"
 import workletsUrl from "@moises-ai/studio-core/processors.js?url"
-import offlineEngineUrl from "@moises-ai/studio-core/offline-engine.js?worker&url"
 import wasmProcessorUrl from "@moises-ai/studio-core-wasm/wasm-processor.js?url"
 import wasmOfflineWorkerUrl from "@moises-ai/studio-core-wasm/wasm-offline-worker.js?worker&url"
 import {boot} from "@/boot"
@@ -18,7 +17,6 @@ if (Browser.isMobile()) {
     boot({
         workersUrl,
         workletsUrl,
-        offlineEngineUrl,
         wasmProcessorUrl,
         wasmOfflineWorkerUrl
     }).then(() => console.debug(`Booted in ${Math.ceil(Date.now() - now)}ms`))
