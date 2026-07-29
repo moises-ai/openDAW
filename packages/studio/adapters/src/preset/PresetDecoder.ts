@@ -12,10 +12,10 @@ import {
     RuntimeNotifier,
     tryCatch,
     UUID
-} from "@opendaw/lib-std"
-import {Address, Box, BoxGraph, Field, IndexedBox, PointerField} from "@opendaw/lib-box"
+} from "@moises-ai/lib-std"
+import {Address, Box, BoxGraph, Field, IndexedBox, PointerField} from "@moises-ai/lib-box"
 import {EffectPointerType} from "../DeviceAdapter"
-import {AudioUnitType, Pointers} from "@opendaw/studio-enums"
+import {AudioUnitType, Pointers} from "@moises-ai/studio-enums"
 import {
     AudioFileBox,
     AudioUnitBox,
@@ -25,7 +25,7 @@ import {
     CaptureMidiBox,
     SoundfontFileBox,
     TrackBox
-} from "@opendaw/studio-boxes"
+} from "@moises-ai/studio-boxes"
 import {ProjectSkeleton} from "../project/ProjectSkeleton"
 import {TransferUtils} from "../transfer"
 import {PresetHeader} from "./PresetHeader"

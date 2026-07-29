@@ -1,8 +1,8 @@
 import css from "./NoEffectPlaceholder.sass?inline"
-import {Html} from "@opendaw/lib-dom"
-import {createElement} from "@opendaw/lib-jsx"
-import {DeviceHost, Devices} from "@opendaw/studio-adapters"
-import {EffectFactory} from "@opendaw/studio-core"
+import {Html} from "@moises-ai/lib-dom"
+import {createElement} from "@moises-ai/lib-jsx"
+import {DeviceHost, Devices} from "@moises-ai/studio-adapters"
+import {EffectFactory} from "@moises-ai/studio-core"
 import {StudioService} from "@/service/StudioService.ts"
 import {AddEffectButton} from "@/ui/devices/AddEffectButton"
 

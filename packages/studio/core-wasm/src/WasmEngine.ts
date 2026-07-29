@@ -4,11 +4,11 @@
 // construction, and wires the offline render variant. `ensureReady` compiles the modules + registers the
 // processor module once. The WASM engine is the DEFAULT; localStorage only records an explicit opt-out.
 // Every engine (re)boot re-reads it, so the existing restart machinery swaps engines without a page reload.
-import {MutableObservableOption, Terminable} from "@opendaw/lib-std"
-import {Communicator, Messenger, Promises} from "@opendaw/lib-runtime"
-import {Synchronization, SyncSource, UpdateTask} from "@opendaw/lib-box"
-import {BoxIO} from "@opendaw/studio-boxes"
-import {EngineVariant, EngineWorkletVariant, OfflineEngineRenderer, Project} from "@opendaw/studio-core"
+import {MutableObservableOption, Terminable} from "@moises-ai/lib-std"
+import {Communicator, Messenger, Promises} from "@moises-ai/lib-runtime"
+import {Synchronization, SyncSource, UpdateTask} from "@moises-ai/lib-box"
+import {BoxIO} from "@moises-ai/studio-boxes"
+import {EngineVariant, EngineWorkletVariant, OfflineEngineRenderer, Project} from "@moises-ai/studio-core"
 import {EngineModules, loadEngineModules} from "./engine-modules"
 import {serializeUpdateTasks} from "./sync/serialize-update-tasks"
 import {createSyncLoopback} from "./sync/loopback"

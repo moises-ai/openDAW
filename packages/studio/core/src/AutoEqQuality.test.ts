@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest"
-import {AudioData, BiquadCoeff, FFT, Window} from "@opendaw/lib-dsp"
+import {AudioData, BiquadCoeff, FFT, Window} from "@moises-ai/lib-dsp"
 import {AutoEq} from "./AutoEq"
 
 const SAMPLE_RATE = 48000

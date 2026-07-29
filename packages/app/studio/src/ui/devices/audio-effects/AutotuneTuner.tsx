@@ -1,10 +1,10 @@
 import css from "./AutotuneTuner.sass?inline"
-import {Lifecycle} from "@opendaw/lib-std"
-import {createElement} from "@opendaw/lib-jsx"
-import {Address} from "@opendaw/lib-box"
-import {LiveStreamReceiver} from "@opendaw/lib-fusion"
-import {Html} from "@opendaw/lib-dom"
-import {Colors} from "@opendaw/studio-enums"
+import {Lifecycle} from "@moises-ai/lib-std"
+import {createElement} from "@moises-ai/lib-jsx"
+import {Address} from "@moises-ai/lib-box"
+import {LiveStreamReceiver} from "@moises-ai/lib-fusion"
+import {Html} from "@moises-ai/lib-dom"
+import {Colors} from "@moises-ai/studio-enums"
 
 const className = Html.adoptStyleSheet(css, "AutotuneTuner")
 

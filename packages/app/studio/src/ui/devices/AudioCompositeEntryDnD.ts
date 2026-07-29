@@ -1,8 +1,8 @@
-import {int, isDefined, Nullable, Optional, Provider, Subscription, UUID} from "@opendaw/lib-std"
-import {Box} from "@opendaw/lib-box"
-import {EffectBox, EffectFactories, EffectFactory, Project} from "@opendaw/studio-core"
-import {AudioCompositeAdapter, AudioEffectCompositeCellBoxAdapter} from "@opendaw/studio-adapters"
-import {AudioEffectCompositeCellBox} from "@opendaw/studio-boxes"
+import {int, isDefined, Nullable, Optional, Provider, Subscription, UUID} from "@moises-ai/lib-std"
+import {Box} from "@moises-ai/lib-box"
+import {EffectBox, EffectFactories, EffectFactory, Project} from "@moises-ai/studio-core"
+import {AudioCompositeAdapter, AudioEffectCompositeCellBoxAdapter} from "@moises-ai/studio-adapters"
+import {AudioEffectCompositeCellBox} from "@moises-ai/studio-boxes"
 import {DragAndDrop} from "@/ui/DragAndDrop"
 import {AnyDragData} from "@/ui/AnyDragData"
 

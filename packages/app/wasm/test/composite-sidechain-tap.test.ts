@@ -10,10 +10,10 @@
 // So the tap working makes the output QUIETER. If the tap failed to resolve, the compressor would fall back to
 // its main input and the two renders would match.
 import {describe, expect, it} from "vitest"
-import {UUID} from "@opendaw/lib-std"
-import {AudioEffectCompositeBox, AudioEffectCompositeCellBox, CompressorDeviceBox, StereoToolDeviceBox} from "@opendaw/studio-boxes"
-import type {AudioUnitBox} from "@opendaw/studio-boxes"
-import type {Box, BoxGraph} from "@opendaw/lib-box"
+import {UUID} from "@moises-ai/lib-std"
+import {AudioEffectCompositeBox, AudioEffectCompositeCellBox, CompressorDeviceBox, StereoToolDeviceBox} from "@moises-ai/studio-boxes"
+import type {AudioUnitBox} from "@moises-ai/studio-boxes"
+import type {Box, BoxGraph} from "@moises-ai/lib-box"
 import {buildEffectProject, renderEffect, peakOf, allFinite} from "./helpers/effect-harness"
 
 // A composite on the unit's audio chain whose one entry reduces the signal (-24 dB) then compresses it. When

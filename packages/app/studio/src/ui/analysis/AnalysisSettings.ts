@@ -1,4 +1,4 @@
-import {DefaultObservableValue} from "@opendaw/lib-std"
+import {DefaultObservableValue} from "@moises-ai/lib-std"
 
 // Panel-wide control settings held at module scope, so they survive the panel unmounting and remounting
 // (minimize -> reopen). The per-card models used to be `owned(lifecycle, …)`, which reset to their default

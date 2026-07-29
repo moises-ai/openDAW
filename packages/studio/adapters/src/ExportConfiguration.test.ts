@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest"
-import {Option} from "@opendaw/lib-std"
+import {Option} from "@moises-ai/lib-std"
 import {ExportConfiguration, ExportStemConfiguration} from "./EngineProcessorAttachment"
 
 // `countStems` sizes `numberOfChannels` (pairs * 2) for the offline render, and the wasm engine allocates its

@@ -20,8 +20,8 @@ import {
     Terminator,
     tryCatch,
     UUID
-} from "@opendaw/lib-std"
-import {ChainedSampleProvider, ChainedSoundfontProvider, TrafficMeter} from "@opendaw/studio-p2p"
+} from "@moises-ai/lib-std"
+import {ChainedSampleProvider, ChainedSoundfontProvider, TrafficMeter} from "@moises-ai/studio-p2p"
 import {populateStudioMenu} from "@/service/StudioMenu"
 import {Snapping} from "@/ui/timeline/Snapping.ts"
 import {PanelContents} from "@/ui/workspace/PanelContents.tsx"
@@ -37,11 +37,11 @@ import {StudioNavigation} from "./StudioNavigation"
 import {StudioSignal} from "./StudioSignal"
 import {AudioOutputDevice} from "@/audio/AudioOutputDevice"
 import {FooterLabel} from "@/service/FooterLabel"
-import {PPQN} from "@opendaw/lib-dsp"
-import {AnimationFrame, Browser, ConsoleCommands, Dragging, Files} from "@opendaw/lib-dom"
-import {Promises} from "@opendaw/lib-runtime"
-import {ExportConfiguration, InstrumentFactories} from "@opendaw/studio-adapters"
-import {Address} from "@opendaw/lib-box"
+import {PPQN} from "@moises-ai/lib-dsp"
+import {AnimationFrame, Browser, ConsoleCommands, Dragging, Files} from "@moises-ai/lib-dom"
+import {Promises} from "@moises-ai/lib-runtime"
+import {ExportConfiguration, InstrumentFactories} from "@moises-ai/studio-adapters"
+import {Address} from "@moises-ai/lib-box"
 import {
     AudioContentFactory,
     AudioWorklets,
@@ -66,11 +66,11 @@ import {
     StudioPreferences,
     TemplateStorage,
     TimelineRange
-} from "@opendaw/studio-core"
+} from "@moises-ai/studio-core"
 import {ProjectDialogs} from "@/project/ProjectDialogs"
 import {PresetService} from "@/ui/browse/PresetService"
-import {AudioFileBox, AudioUnitBox} from "@opendaw/studio-boxes"
-import {AudioUnitType} from "@opendaw/studio-enums"
+import {AudioFileBox, AudioUnitBox} from "@moises-ai/studio-boxes"
+import {AudioUnitType} from "@moises-ai/studio-enums"
 import {Surface} from "@/ui/surface/Surface"
 import {SoftwareMIDIPanel} from "@/ui/software-midi/SoftwareMIDIPanel"
 import {Mixdowns} from "@/service/Mixdowns"

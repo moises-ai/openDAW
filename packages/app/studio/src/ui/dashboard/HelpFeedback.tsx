@@ -1,5 +1,5 @@
-import {createElement, RouteLocation} from "@opendaw/lib-jsx"
-import {IconSymbol} from "@opendaw/studio-enums"
+import {createElement, RouteLocation} from "@moises-ai/lib-jsx"
+import {IconSymbol} from "@moises-ai/studio-enums"
 import {Icon} from "@/ui/components/Icon"
 import {RailSection} from "@/ui/dashboard/RailSection"
 

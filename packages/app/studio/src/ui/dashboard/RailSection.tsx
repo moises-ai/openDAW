@@ -1,6 +1,6 @@
 import css from "./RailSection.sass?inline"
-import {Html} from "@opendaw/lib-dom"
-import {createElement, JsxValue} from "@opendaw/lib-jsx"
+import {Html} from "@moises-ai/lib-dom"
+import {createElement, JsxValue} from "@moises-ai/lib-jsx"
 import {SectionLabel} from "@/ui/dashboard/SectionLabel"
 
 const className = Html.adoptStyleSheet(css, "RailSection")

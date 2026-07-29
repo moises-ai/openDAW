@@ -1,6 +1,6 @@
 import {describe, expect, it} from "vitest"
-import {DefaultObservableValue, isDefined, Option, Terminable, UUID} from "@opendaw/lib-std"
-import {ProjectSkeleton} from "@opendaw/studio-adapters"
+import {DefaultObservableValue, isDefined, Option, Terminable, UUID} from "@moises-ai/lib-std"
+import {ProjectSkeleton} from "@moises-ai/studio-adapters"
 import type {ProjectEnv} from "./ProjectEnv"
 import type {RestartWorklet} from "./Project"
 import type {EngineWorklet} from "../EngineWorklet"

@@ -1,4 +1,4 @@
-import {AudioData, WavFile} from "@opendaw/lib-dsp"
+import {AudioData, WavFile} from "@moises-ai/lib-dsp"
 
 // Served from public/samples -> repo-root test-files/samples (symlink).
 const BASE = "/samples/"

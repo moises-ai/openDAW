@@ -1,12 +1,12 @@
-import {asDefined, assert, Exec, int, mod, panic, UUID} from "@opendaw/lib-std"
-import {Event, EventCollection, ppqn, TimeBase} from "@opendaw/lib-dsp"
+import {asDefined, assert, Exec, int, mod, panic, UUID} from "@moises-ai/lib-std"
+import {Event, EventCollection, ppqn, TimeBase} from "@moises-ai/lib-dsp"
 import {
     AnyRegionBoxAdapter,
     AudioRegionBoxAdapter,
     RegionEditing,
     TrackBoxAdapter,
     UnionAdapterTypes
-} from "@opendaw/studio-adapters"
+} from "@moises-ai/studio-adapters"
 import {RegionModifyStrategies} from "./RegionModifyStrategies"
 import {TrackResolver} from "./TrackResolver"
 

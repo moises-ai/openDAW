@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest"
-import {Option, UUID} from "@opendaw/lib-std"
+import {Option, UUID} from "@moises-ai/lib-std"
 import {
     CaptureAudioBox,
     CrusherDeviceBox,
@@ -7,8 +7,8 @@ import {
     AudioEffectCompositeCellBox,
     StereoCompositeBox,
     StereoToolDeviceBox
-} from "@opendaw/studio-boxes"
-import {AudioUnitType} from "@opendaw/studio-enums"
+} from "@moises-ai/studio-boxes"
+import {AudioUnitType} from "@moises-ai/studio-enums"
 import {ProjectSkeleton} from "../project/ProjectSkeleton"
 import {AudioUnitFactory} from "../factories/AudioUnitFactory"
 import {PresetEncoder} from "./PresetEncoder"

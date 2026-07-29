@@ -2,10 +2,10 @@
 // full render proves — the places node-level tests kept missing (dry/wet routing, the empty-composite bypass,
 // entry mute, the stereo split, per-entry pan). An Apparat sine (equal L/R) drives every case.
 import {describe, expect, it} from "vitest"
-import {UUID} from "@opendaw/lib-std"
-import {AudioEffectCompositeBox, AudioEffectCompositeCellBox, StereoCompositeBox, StereoToolDeviceBox} from "@opendaw/studio-boxes"
-import type {AudioUnitBox} from "@opendaw/studio-boxes"
-import type {Box, BoxGraph} from "@opendaw/lib-box"
+import {UUID} from "@moises-ai/lib-std"
+import {AudioEffectCompositeBox, AudioEffectCompositeCellBox, StereoCompositeBox, StereoToolDeviceBox} from "@moises-ai/studio-boxes"
+import type {AudioUnitBox} from "@moises-ai/studio-boxes"
+import type {Box, BoxGraph} from "@moises-ai/lib-box"
 import {buildEffectProject, renderEffect, renderEffectToggling, peakOf, allFinite} from "./helpers/effect-harness"
 
 const LEN = 256 // engine output_len: planar L|R, 128 each (matches load-full-engine's quantum)

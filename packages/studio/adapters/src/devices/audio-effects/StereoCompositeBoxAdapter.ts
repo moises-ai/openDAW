@@ -1,4 +1,4 @@
-import {StereoCompositeBox} from "@opendaw/studio-boxes"
+import {StereoCompositeBox} from "@moises-ai/studio-boxes"
 import {BoxAdaptersContext} from "../../BoxAdaptersContext"
 import {DeviceManualUrls} from "../../DeviceManualUrls"
 import {AudioCompositeAdapter} from "./AudioEffectComposite/AudioCompositeAdapter"

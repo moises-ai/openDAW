@@ -2,13 +2,13 @@
 // render loop directly and time ONLY that loop (setup / decode / sample-load / bind are excluded). It links the
 // engine + device side-modules exactly like the AudioWorklet (mirrors test/helpers/load-full-engine) and calls
 // `engine.render()` per quantum, capturing the stereo master into planar Float32Arrays for playback.
-import {UUID} from "@opendaw/lib-std"
-import {WavFile} from "@opendaw/lib-dsp"
-import {Communicator, Messenger} from "@opendaw/lib-runtime"
-import {SyncSource, Synchronization, UpdateTask} from "@opendaw/lib-box"
-import {ApparatDeviceBox, BoxIO, SpielwerkDeviceBox, TimelineBox, WerkstattDeviceBox} from "@opendaw/studio-boxes"
-import type {BoxGraph} from "@opendaw/lib-box"
-import {ScriptCompiler} from "@opendaw/studio-adapters"
+import {UUID} from "@moises-ai/lib-std"
+import {WavFile} from "@moises-ai/lib-dsp"
+import {Communicator, Messenger} from "@moises-ai/lib-runtime"
+import {SyncSource, Synchronization, UpdateTask} from "@moises-ai/lib-box"
+import {ApparatDeviceBox, BoxIO, SpielwerkDeviceBox, TimelineBox, WerkstattDeviceBox} from "@moises-ai/studio-boxes"
+import type {BoxGraph} from "@moises-ai/lib-box"
+import {ScriptCompiler} from "@moises-ai/studio-adapters"
 import {serializeUpdateTasks} from "../../../../studio/core-wasm/src/sync/serialize-update-tasks"
 import {ScriptBridges, ScriptEngine} from "../../../../studio/core-wasm/src/script-bridge"
 import {NamBridges} from "../../../../studio/core-wasm/src/nam-bridge"

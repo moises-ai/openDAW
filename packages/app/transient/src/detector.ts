@@ -1,5 +1,5 @@
-import {assert} from "@opendaw/lib-std"
-import {AudioData} from "@opendaw/lib-dsp"
+import {assert} from "@moises-ai/lib-std"
+import {AudioData} from "@moises-ai/lib-dsp"
 
 // One decoded TransientDescriptor record (crates/stretch/src/descriptor.rs, #[repr(C)], 64 bytes).
 export interface Transient {

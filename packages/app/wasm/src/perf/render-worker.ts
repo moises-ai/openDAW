@@ -2,7 +2,7 @@
 // never blocks the main thread (the WASM analog of the studio's worker-based OfflineEngineRenderer). It
 // receives the raw bundle bytes + the render length and transfers the stereo master + its render-loop time
 // back to the page.
-import {ProjectSkeleton} from "@opendaw/studio-adapters"
+import {ProjectSkeleton} from "@moises-ai/studio-adapters"
 import {decodeBundle} from "../bundle"
 import {disableLoopArea, registerScriptDevices, renderWasmOffline} from "./offline-render"
 import type {OfflineResult} from "./result"

@@ -1,5 +1,5 @@
-import {dbToGain, gainToDb} from "@opendaw/lib-dsp"
-import {clampUnit, unitValue, ValueMapping} from "@opendaw/lib-std"
+import {dbToGain, gainToDb} from "@moises-ai/lib-dsp"
+import {clampUnit, unitValue, ValueMapping} from "@moises-ai/lib-std"
 
 export class GainMapping implements ValueMapping<number> {
     readonly #max: number

@@ -1,7 +1,7 @@
 import {describe, expect, it} from "vitest"
-import {Option, UUID} from "@opendaw/lib-std"
-import {BoxGraph} from "@opendaw/lib-box"
-import {BoxIO} from "@opendaw/studio-boxes"
+import {Option, UUID} from "@moises-ai/lib-std"
+import {BoxGraph} from "@moises-ai/lib-box"
+import {BoxIO} from "@moises-ai/studio-boxes"
 import {EffectFactories} from "./EffectFactories"
 
 describe("EffectFactories.keyOfBox", () => {

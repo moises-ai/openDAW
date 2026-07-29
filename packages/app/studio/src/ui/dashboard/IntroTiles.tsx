@@ -1,7 +1,7 @@
 import css from "./IntroTiles.sass?inline"
-import {Html} from "@opendaw/lib-dom"
-import {createElement, RouteLocation} from "@opendaw/lib-jsx"
-import {IconSymbol} from "@opendaw/studio-enums"
+import {Html} from "@moises-ai/lib-dom"
+import {createElement, RouteLocation} from "@moises-ai/lib-jsx"
+import {IconSymbol} from "@moises-ai/studio-enums"
 import {Icon} from "@/ui/components/Icon"
 
 const className = Html.adoptStyleSheet(css, "IntroTiles")

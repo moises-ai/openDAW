@@ -1,14 +1,14 @@
 import {describe, expect, it} from "vitest"
-import {isDefined, Option, Terminable, tryCatch, UUID} from "@opendaw/lib-std"
-import {ppqn} from "@opendaw/lib-dsp"
+import {isDefined, Option, Terminable, tryCatch, UUID} from "@moises-ai/lib-std"
+import {ppqn} from "@moises-ai/lib-dsp"
 import {
     AnyLoopableRegionBoxAdapter,
     AnyRegionBoxAdapter,
     ProjectSkeleton,
     TrackBoxAdapter,
     TrackType
-} from "@opendaw/studio-adapters"
-import {NoteEventCollectionBox, NoteRegionBox, TrackBox} from "@opendaw/studio-boxes"
+} from "@moises-ai/studio-adapters"
+import {NoteEventCollectionBox, NoteRegionBox, TrackBox} from "@moises-ai/studio-boxes"
 import {RegionModifyStrategies, RegionModifyStrategy} from "./RegionModifyStrategies"
 import type {ProjectEnv} from "../../project/ProjectEnv"
 

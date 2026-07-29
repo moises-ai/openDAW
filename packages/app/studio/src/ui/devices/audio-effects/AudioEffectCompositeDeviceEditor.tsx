@@ -1,8 +1,8 @@
 import css from "./AudioEffectCompositeDeviceEditor.sass?inline"
-import {AudioCompositeAdapter, DeviceHost} from "@opendaw/studio-adapters"
-import {Lifecycle, Option} from "@opendaw/lib-std"
-import {createElement} from "@opendaw/lib-jsx"
-import {Html} from "@opendaw/lib-dom"
+import {AudioCompositeAdapter, DeviceHost} from "@moises-ai/studio-adapters"
+import {Lifecycle, Option} from "@moises-ai/lib-std"
+import {createElement} from "@moises-ai/lib-jsx"
+import {Html} from "@moises-ai/lib-dom"
 import {DeviceEditor} from "@/ui/devices/DeviceEditor.tsx"
 import {MenuItems} from "@/ui/devices/menu-items.ts"
 import {AddEffectButton} from "@/ui/devices/AddEffectButton"
@@ -13,7 +13,7 @@ import {CompositeEntryList} from "@/ui/devices/CompositeEntryList"
 import {AudioCompositeEntry} from "@/ui/devices/AudioCompositeEntry"
 import {AudioCompositeEntryDnD} from "@/ui/devices/AudioCompositeEntryDnD"
 import {StudioService} from "@/service/StudioService"
-import {IconSymbol} from "@opendaw/studio-enums"
+import {IconSymbol} from "@moises-ai/studio-enums"
 
 const className = Html.adoptStyleSheet(css, "AudioEffectCompositeDeviceEditor")
 

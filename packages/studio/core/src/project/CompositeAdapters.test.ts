@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest"
-import {isDefined, Option, Terminable, UUID} from "@opendaw/lib-std"
+import {isDefined, Option, Terminable, UUID} from "@moises-ai/lib-std"
 import {
     DeviceHost,
     Devices,
@@ -8,7 +8,7 @@ import {
     AudioEffectCompositeCellBoxAdapter,
     InstrumentFactories,
     ProjectSkeleton
-} from "@opendaw/studio-adapters"
+} from "@moises-ai/studio-adapters"
 import {
     CrusherDeviceBox,
     AudioEffectCompositeBox,
@@ -16,7 +16,7 @@ import {
     PitchDeviceBox,
     StereoCompositeBox,
     StereoToolDeviceBox
-} from "@opendaw/studio-boxes"
+} from "@moises-ai/studio-boxes"
 import type {ProjectEnv} from "./ProjectEnv"
 
 if (!isDefined(Reflect.get(globalThis, "AudioWorkletNode"))) {

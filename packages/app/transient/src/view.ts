@@ -1,4 +1,4 @@
-import {clamp, int, isDefined, Nullable} from "@opendaw/lib-std"
+import {clamp, int, isDefined, Nullable} from "@moises-ai/lib-std"
 import {Transient} from "./detector"
 import {LoadedSample} from "./samples"
 

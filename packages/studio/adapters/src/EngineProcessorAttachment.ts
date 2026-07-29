@@ -1,5 +1,5 @@
-import {int, isDefined, Option} from "@opendaw/lib-std"
-import {AudioData, ppqn} from "@opendaw/lib-dsp"
+import {int, isDefined, Option} from "@moises-ai/lib-std"
+import {AudioData, ppqn} from "@moises-ai/lib-dsp"
 import {EngineSettings} from "./engine/EnginePreferencesSchema"
 
 export type ProcessorOptions = {}

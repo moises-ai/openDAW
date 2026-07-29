@@ -1,6 +1,6 @@
 import {describe, expect, it, beforeEach} from "vitest"
-import {isDefined, isInstanceOf, Option, UUID} from "@opendaw/lib-std"
-import {Box, BoxEditing, BoxGraph, Field, type Vertex} from "@opendaw/lib-box"
+import {isDefined, isInstanceOf, Option, UUID} from "@moises-ai/lib-std"
+import {Box, BoxEditing, BoxGraph, Field, type Vertex} from "@moises-ai/lib-box"
 import {
     ApparatDeviceBox,
     AudioFileBox,
@@ -20,10 +20,10 @@ import {
     ValueRegionBox,
     WerkstattParameterBox,
     WerkstattSampleBox
-} from "@opendaw/studio-boxes"
-import {AudioUnitType, Pointers} from "@opendaw/studio-enums"
-import {DeviceBoxUtils, ProjectSkeleton, TrackType, UnionBoxTypes} from "@opendaw/studio-adapters"
-import {AudioEffectCompositeBox, AudioEffectCompositeCellBox, StereoToolDeviceBox, UserInterfaceBox} from "@opendaw/studio-boxes"
+} from "@moises-ai/studio-boxes"
+import {AudioUnitType, Pointers} from "@moises-ai/studio-enums"
+import {DeviceBoxUtils, ProjectSkeleton, TrackType, UnionBoxTypes} from "@moises-ai/studio-adapters"
+import {AudioEffectCompositeBox, AudioEffectCompositeCellBox, StereoToolDeviceBox, UserInterfaceBox} from "@moises-ai/studio-boxes"
 import {ClipboardUtils} from "../ClipboardUtils"
 import {DevicesClipboard} from "./DevicesClipboardHandler"
 

@@ -1,7 +1,7 @@
 import {afterEach, describe, expect, it} from "vitest"
-import {isDefined, Option, Terminable, UUID} from "@opendaw/lib-std"
-import {ProjectSkeleton, TrackBoxAdapter, TrackType} from "@opendaw/studio-adapters"
-import {NoteEventCollectionBox, NoteRegionBox, TrackBox} from "@opendaw/studio-boxes"
+import {isDefined, Option, Terminable, UUID} from "@moises-ai/lib-std"
+import {ProjectSkeleton, TrackBoxAdapter, TrackType} from "@moises-ai/studio-adapters"
+import {NoteEventCollectionBox, NoteRegionBox, TrackBox} from "@moises-ai/studio-boxes"
 import {StudioPreferences} from "../StudioPreferences"
 import type {ProjectEnv} from "./ProjectEnv"
 

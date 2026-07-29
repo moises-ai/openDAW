@@ -1,4 +1,4 @@
-import {CanvasPainter, LinearScale, LogScale, Scale} from "@opendaw/studio-core"
+import {CanvasPainter, LinearScale, LogScale, Scale} from "@moises-ai/studio-core"
 
 export const UNIT_COLOR = "rgba(255,255,255,0.3)"
 export const UNIT_COLOR_DIM = "hsl(197, 10%, 55%)" // matches --color-shadow

@@ -1,6 +1,6 @@
-import {BoxGraph, PointerField} from "@opendaw/lib-box"
-import {UUID} from "@opendaw/lib-std"
-import {ValueEventBox, ValueEventCollectionBox} from "@opendaw/studio-boxes"
+import {BoxGraph, PointerField} from "@moises-ai/lib-box"
+import {UUID} from "@moises-ai/lib-std"
+import {ValueEventBox, ValueEventCollectionBox} from "@moises-ai/studio-boxes"
 
 // Deterministic, constraint-aware reconciliation of a box graph.
 //

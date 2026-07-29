@@ -1,6 +1,6 @@
-import {EmptyExec, Exec, isDefined, isInstanceOf, isNotNull, Option, RuntimeNotifier, UUID} from "@opendaw/lib-std"
-import {BoxGraph} from "@opendaw/lib-box"
-import {EventCollection, ppqn, seconds, TimeBase} from "@opendaw/lib-dsp"
+import {EmptyExec, Exec, isDefined, isInstanceOf, isNotNull, Option, RuntimeNotifier, UUID} from "@moises-ai/lib-std"
+import {BoxGraph} from "@moises-ai/lib-box"
+import {EventCollection, ppqn, seconds, TimeBase} from "@moises-ai/lib-dsp"
 import {
     AudioPitchStretchBox,
     AudioRegionBox,
@@ -8,11 +8,11 @@ import {
     AudioTimeStretchBox,
     TransientMarkerBox,
     WarpMarkerBox
-} from "@opendaw/studio-boxes"
-import {AudioContentBoxAdapter, AudioPlayMode, AudioRegionBoxAdapter, WarpMarkerBoxAdapter} from "@opendaw/studio-adapters"
+} from "@moises-ai/studio-boxes"
+import {AudioContentBoxAdapter, AudioPlayMode, AudioRegionBoxAdapter, WarpMarkerBoxAdapter} from "@moises-ai/studio-adapters"
 import {AudioContentHelpers} from "./AudioContentHelpers"
 import {Workers} from "../../Workers"
-import {Pointers} from "@opendaw/studio-enums"
+import {Pointers} from "@moises-ai/studio-enums"
 
 export namespace AudioContentModifier {
     export const toNotStretched = async (adapters: ReadonlyArray<AudioContentBoxAdapter>): Promise<Exec> => {

@@ -1,8 +1,8 @@
 import css from "./LatencyWarning.sass?inline"
-import {Exec} from "@opendaw/lib-std"
-import {createElement, LocalLink} from "@opendaw/lib-jsx"
-import {Html} from "@opendaw/lib-dom"
-import {Colors, IconSymbol} from "@opendaw/studio-enums"
+import {Exec} from "@moises-ai/lib-std"
+import {createElement, LocalLink} from "@moises-ai/lib-jsx"
+import {Html} from "@moises-ai/lib-dom"
+import {Colors, IconSymbol} from "@moises-ai/studio-enums"
 import {Icon} from "@/ui/components/Icon"
 
 const className = Html.adoptStyleSheet(css, "LatencyWarning")

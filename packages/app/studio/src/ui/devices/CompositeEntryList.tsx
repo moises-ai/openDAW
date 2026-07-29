@@ -1,7 +1,7 @@
 import css from "./CompositeEntryList.sass?inline"
-import {Exec, Func, Lifecycle, Option, Subscription, Terminator} from "@opendaw/lib-std"
-import {createElement} from "@opendaw/lib-jsx"
-import {Events, Html} from "@opendaw/lib-dom"
+import {Exec, Func, Lifecycle, Option, Subscription, Terminator} from "@moises-ai/lib-std"
+import {createElement} from "@moises-ai/lib-jsx"
+import {Events, Html} from "@moises-ai/lib-dom"
 import {installScrollbars} from "@/ui/components/Scrollbars"
 
 const className = Html.adoptStyleSheet(css, "CompositeEntryList")

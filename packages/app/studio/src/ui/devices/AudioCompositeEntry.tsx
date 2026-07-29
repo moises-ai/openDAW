@@ -6,13 +6,13 @@ import {
     MutableObservableValue,
     Optional,
     Terminable
-} from "@opendaw/lib-std"
-import {createElement} from "@opendaw/lib-jsx"
-import {Box} from "@opendaw/lib-box"
-import {Events, Html} from "@opendaw/lib-dom"
-import {Colors, IconSymbol} from "@opendaw/studio-enums"
-import {AudioEffectCompositeCellBoxAdapter} from "@opendaw/studio-adapters"
-import {EffectFactories, EffectFactory} from "@opendaw/studio-core"
+} from "@moises-ai/lib-std"
+import {createElement} from "@moises-ai/lib-jsx"
+import {Box} from "@moises-ai/lib-box"
+import {Events, Html} from "@moises-ai/lib-dom"
+import {Colors, IconSymbol} from "@moises-ai/studio-enums"
+import {AudioEffectCompositeCellBoxAdapter} from "@moises-ai/studio-adapters"
+import {EffectFactories, EffectFactory} from "@moises-ai/studio-core"
 import {Icon} from "@/ui/components/Icon"
 import {Checkbox} from "@/ui/components/Checkbox"
 import {Knob} from "@/ui/components/Knob.tsx"

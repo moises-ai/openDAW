@@ -1,5 +1,5 @@
-import {Await, createElement} from "@opendaw/lib-jsx"
-import {IconSymbol} from "@opendaw/studio-enums"
+import {Await, createElement} from "@moises-ai/lib-jsx"
+import {IconSymbol} from "@moises-ai/studio-enums"
 import {Icon} from "@/ui/components/Icon"
 import {RailSection} from "@/ui/dashboard/RailSection"
 import {fetchSponsorStats, SponsorStats} from "@/ui/pages/stats/data"

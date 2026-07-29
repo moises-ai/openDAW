@@ -1,4 +1,4 @@
-import {assert, isDefined, Nullable} from "@opendaw/lib-std"
+import {assert, isDefined, Nullable} from "@moises-ai/lib-std"
 import {TransientDetector} from "./detector"
 import {createTransientView, TransientView} from "./view"
 import {loadSample, SAMPLE_FILES} from "./samples"

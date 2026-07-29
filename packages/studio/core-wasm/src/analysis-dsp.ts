@@ -2,7 +2,7 @@
 // goniometer sample capture, and EBU R128 / ITU-R BS.1770 loudness. Each is only stepped by the
 // processor while its broadcast has subscribers (i.e. the panel/card is visible).
 
-import {BiquadCoeff, BiquadMono} from "@opendaw/lib-dsp"
+import {BiquadCoeff, BiquadMono} from "@moises-ai/lib-dsp"
 
 export class StereoAnalyser {
     #corr = 0.0

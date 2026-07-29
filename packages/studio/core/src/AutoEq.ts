@@ -1,5 +1,5 @@
-import {clamp} from "@opendaw/lib-std"
-import {AudioData, BiquadCoeff, FFT, Window} from "@opendaw/lib-dsp"
+import {clamp} from "@moises-ai/lib-std"
+import {AudioData, BiquadCoeff, FFT, Window} from "@moises-ai/lib-dsp"
 
 // Auto-EQ analysis: derive a gentle, gain-neutral corrective EQ from a rendered mixdown. The measured
 // spectrum is energy-per-1/6-octave (pink reads flat), so equal-energy content reads at equal level

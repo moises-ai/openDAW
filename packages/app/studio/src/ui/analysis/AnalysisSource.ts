@@ -1,5 +1,5 @@
-import {Lifecycle, Terminator} from "@opendaw/lib-std"
-import {Project} from "@opendaw/studio-core"
+import {Lifecycle, Terminator} from "@moises-ai/lib-std"
+import {Project} from "@moises-ai/studio-core"
 import {StudioService} from "@/service/StudioService"
 
 // Binds to the active project and re-binds when it changes. `bind` receives a runtime terminator that is

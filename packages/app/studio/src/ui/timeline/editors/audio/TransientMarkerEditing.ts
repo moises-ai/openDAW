@@ -1,12 +1,12 @@
-import {TransientMarkerBoxAdapter, WarpMarkerBoxAdapter, FilteredSelection} from "@opendaw/studio-adapters"
-import {ContextMenu, MenuItem, Project, TimelineRange} from "@opendaw/studio-core"
+import {TransientMarkerBoxAdapter, WarpMarkerBoxAdapter, FilteredSelection} from "@moises-ai/studio-adapters"
+import {ContextMenu, MenuItem, Project, TimelineRange} from "@moises-ai/studio-core"
 import {AudioEventOwnerReader} from "@/ui/timeline/editors/EventOwnerReader"
-import {TransientMarkerBox} from "@opendaw/studio-boxes"
-import {clamp, isNotNull, isNull, Nullable, Option, Terminable, Terminator, UUID} from "@opendaw/lib-std"
+import {TransientMarkerBox} from "@moises-ai/studio-boxes"
+import {clamp, isNotNull, isNull, Nullable, Option, Terminable, Terminator, UUID} from "@moises-ai/lib-std"
 import {DebugMenus} from "@/ui/menu/debug"
 import {TransientMarkerUtils} from "@/ui/timeline/editors/audio/TransientMarkerUtils"
-import {Dragging, Events, Keyboard} from "@opendaw/lib-dom"
-import {EventCollection} from "@opendaw/lib-dsp"
+import {Dragging, Events, Keyboard} from "@moises-ai/lib-dom"
+import {EventCollection} from "@moises-ai/lib-dsp"
 
 export namespace TransientMarkerEditing {
     // Seconds domain — transients are audio-time features stored on the AudioFileBox, NOT the ppqn grid.

@@ -1,7 +1,7 @@
 import {describe, expect, it} from "vitest"
-import {isDefined, Option, Terminable, tryCatch, UUID} from "@opendaw/lib-std"
-import {Devices, EffectDeviceBoxAdapter, InstrumentFactories, ProjectSkeleton} from "@opendaw/studio-adapters"
-import {CompressorDeviceBox} from "@opendaw/studio-boxes"
+import {isDefined, Option, Terminable, tryCatch, UUID} from "@moises-ai/lib-std"
+import {Devices, EffectDeviceBoxAdapter, InstrumentFactories, ProjectSkeleton} from "@moises-ai/studio-adapters"
+import {CompressorDeviceBox} from "@moises-ai/studio-boxes"
 import type {ProjectEnv} from "./ProjectEnv"
 
 // Reproduces live error 1039 (no device-host). The effect context-menu "Delete" (menu-items.ts
