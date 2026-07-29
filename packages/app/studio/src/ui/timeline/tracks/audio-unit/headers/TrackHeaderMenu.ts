@@ -1,17 +1,17 @@
-import {CaptureAudio, MenuItem, Project} from "@moises-ai/studio-core"
+import {CaptureAudio, MenuItem, Project} from "@opendaw/studio-core"
 import {MonitoringDialog} from "@/ui/monitoring/MonitoringDialog"
-import {Browser} from "@moises-ai/lib-dom"
-import {isInstanceOf, Option, Procedure, RuntimeNotifier, UUID} from "@moises-ai/lib-std"
+import {Browser} from "@opendaw/lib-dom"
+import {isInstanceOf, Option, Procedure, UUID} from "@opendaw/lib-std"
 import {
     AudioUnitBoxAdapter,
     DeviceAccepts,
     TrackBoxAdapter,
     TrackType,
     TransferAudioUnits
-} from "@moises-ai/studio-adapters"
+} from "@opendaw/studio-adapters"
 import {DebugMenus} from "@/ui/menu/debug"
 import {MidiImport} from "@/ui/timeline/MidiImport.ts"
-import {CaptureMidiBox, TrackBox} from "@moises-ai/studio-boxes"
+import {CaptureMidiBox, TrackBox} from "@opendaw/studio-boxes"
 import {StudioService} from "@/service/StudioService"
 import {MenuCapture} from "@/ui/timeline/tracks/audio-unit/menu/capture"
 import {GlobalShortcuts} from "@/ui/shortcuts/GlobalShortcuts"
@@ -94,13 +94,7 @@ export const installTrackHeaderMenu = (service: StudioService,
             label: "Extract AudioUnit Into New Project",
             hidden: audioUnitBoxAdapter.isOutput
         }).setTriggerProcedure(async () => {
-            if (service.hasProfile && !project.editing.hasNoChanges()) {
-                const approved = await RuntimeNotifier.approve({
-                    headline: "Closing Project?",
-                    message: "You will lose all progress!"
-                })
-                if (!approved) {return}
-            }
+            if (!await service.projectProfileService.approveLosingChanges()) {return}
             const newProject = Project.new(service)
             editing.modify(() => {
                 const {boxGraph, skeleton} = newProject

@@ -1,13 +1,14 @@
 import css from "./TransientMarkerEditor.sass?inline"
-import {Html} from "@moises-ai/lib-dom"
-import {BinarySearch, Lifecycle, Nullable, NumberComparator, ObservableValue, Terminator} from "@moises-ai/lib-std"
-import {createElement} from "@moises-ai/lib-jsx"
+import {Html} from "@opendaw/lib-dom"
+import {BinarySearch, Lifecycle, Nullable, NumberComparator, ObservableValue, Terminator} from "@opendaw/lib-std"
+import {createElement} from "@opendaw/lib-jsx"
 import {AudioEventOwnerReader} from "@/ui/timeline/editors/EventOwnerReader"
-import {CanvasPainter, Project, TimelineRange} from "@moises-ai/studio-core"
+import {CanvasPainter, Project, TimelineRange} from "@opendaw/studio-core"
 import {Snapping} from "@/ui/timeline/Snapping"
-import {Colors} from "@moises-ai/studio-enums"
+import {Colors} from "@opendaw/studio-enums"
 import {WheelScaling} from "@/ui/timeline/WheelScaling"
-import {TransientMarkerBoxAdapter} from "@moises-ai/studio-adapters"
+import {TransientMarkerBoxAdapter} from "@opendaw/studio-adapters"
+import {TransientMarkerEditing} from "@/ui/timeline/editors/audio/TransientMarkerEditing"
 
 const className = Html.adoptStyleSheet(css, "TransientMarkerEditor")
 
@@ -20,7 +21,7 @@ type Construct = {
     hoverTransient: ObservableValue<Nullable<TransientMarkerBoxAdapter>>
 }
 
-export const TransientMarkerEditor = ({lifecycle, range, reader, hoverTransient}: Construct) => {
+export const TransientMarkerEditor = ({lifecycle, project, range, reader, hoverTransient}: Construct) => {
     const {audioContent} = reader
     return (
         <div className={className} onInit={element =>
@@ -97,12 +98,21 @@ export const TransientMarkerEditor = ({lifecycle, range, reader, hoverTransient}
                     WheelScaling.install(canvas, range),
                     range.subscribe(requestUpdate),
                     reader.subscribeChange(requestUpdate),
+                    project.editing.subscribe(requestUpdate),
                     audioContent.observableOptPlayMode.catchupAndSubscribe((optPlayMode) => {
                         playModeTerminator.terminate()
-                        optPlayMode.ifSome(playMode => playModeTerminator.ownAll(
-                            playMode.subscribe(requestUpdate),
-                            hoverTransient.subscribe(requestUpdate)
-                        ))
+                        optPlayMode.ifSome(playMode => {
+                            playModeTerminator.ownAll(
+                                playMode.subscribe(requestUpdate),
+                                hoverTransient.subscribe(requestUpdate)
+                            )
+                            const optWarpMarkers = audioContent.optWarpMarkers
+                            if (!audioContent.asPlayModeTimeStretch.isEmpty()
+                                && !optWarpMarkers.isEmpty() && !audioContent.optFile.isEmpty()) {
+                                playModeTerminator.own(TransientMarkerEditing.install(project, canvas, range, reader,
+                                    optWarpMarkers.unwrap(), audioContent.file.transients))
+                            }
+                        })
                     })
                 )
             }}/>

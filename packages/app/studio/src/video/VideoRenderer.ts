@@ -6,13 +6,12 @@ import {
     panic,
     RuntimeNotifier,
     TimeSpan
-} from "@moises-ai/lib-std"
-import {dbToGain, ppqn, RenderQuantum} from "@moises-ai/lib-dsp"
-import {OfflineEngineRenderer, Project} from "@moises-ai/studio-core"
-import {WasmEngine} from "@moises-ai/studio-core-wasm"
+} from "@opendaw/lib-std"
+import {dbToGain, ppqn, RenderQuantum} from "@opendaw/lib-dsp"
+import {OfflineEngineRenderer, Project} from "@opendaw/studio-core"
 import {ShadertoyState} from "@/ui/shadertoy/ShadertoyState"
 import {ShadertoyRunner} from "@/ui/shadertoy/ShadertoyRunner"
-import {ShadertoyBox} from "@moises-ai/studio-boxes"
+import {ShadertoyBox} from "@opendaw/studio-boxes"
 import type {VideoExporter} from "@/video"
 import {
     BufferVideoExporter,
@@ -21,7 +20,7 @@ import {
     VideoOverlay,
     WebCodecsVideoExporter
 } from "@/video"
-import {Promises} from "@moises-ai/lib-runtime"
+import {Promises} from "@opendaw/lib-runtime"
 
 const MAX_DURATION_SECONDS = TimeSpan.hours(1).absSeconds()
 // A project whose audio never decays (e.g. a generative Spielwerk emitting notes forever) would otherwise
@@ -92,7 +91,7 @@ export namespace VideoRenderer {
                 toParts: (position: ppqn) => project.timelineBoxAdapter.signatureTrack.toParts(position)
             })
 
-            const renderer = await OfflineEngineRenderer.create(project, Option.None, sampleRate, WasmEngine.useForExports())
+            const renderer = await OfflineEngineRenderer.create(project, Option.None, sampleRate)
             renderer.play()
 
             const tempoMap = project.tempoMap

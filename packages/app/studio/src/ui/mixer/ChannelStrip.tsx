@@ -1,8 +1,8 @@
 import css from "./ChannelStrip.sass?inline"
-import {EmptyExec, Lifecycle, Terminable, UUID} from "@moises-ai/lib-std"
-import {AudioUnitBoxAdapter, ColorCodes} from "@moises-ai/studio-adapters"
-import {AudioUnitType, Colors, IconSymbol} from "@moises-ai/studio-enums"
-import {createElement, DomElement, Frag, Inject} from "@moises-ai/lib-jsx"
+import {EmptyExec, Lifecycle, Terminable, UUID} from "@opendaw/lib-std"
+import {AudioUnitBoxAdapter, ColorCodes} from "@opendaw/studio-adapters"
+import {AudioUnitType, Colors, IconSymbol} from "@opendaw/studio-enums"
+import {createElement, DomElement, Frag, Inject} from "@opendaw/lib-jsx"
 import {VolumeSlider} from "@/ui/components/VolumeSlider.tsx"
 import {PeakMeter} from "@/ui/components/PeakMeter.tsx"
 import {Checkbox} from "@/ui/components/Checkbox.tsx"
@@ -11,16 +11,17 @@ import {Knob} from "@/ui/components/Knob.tsx"
 import {RelativeUnitValueDragging} from "@/ui/wrapper/RelativeUnitValueDragging.tsx"
 import {SnapCenter} from "@/ui/configs"
 import {StudioService} from "@/service/StudioService"
-import {ChannelStripView, ContextMenu, MenuItem} from "@moises-ai/studio-core"
+import {AutoEqAction} from "@/ui/mixer/AutoEqAction.tsx"
+import {ChannelStripView, ContextMenu, MenuItem} from "@opendaw/studio-core"
 import {AuxSendGroup} from "@/ui/mixer/AuxSendGroup.tsx"
 import {DblClckTextInput} from "@/ui/wrapper/DblClckTextInput.tsx"
 import {ChannelOutputSelector} from "@/ui/mixer/ChannelOutputSelector.tsx"
 import {EditWrapper} from "@/ui/wrapper/EditWrapper.ts"
-import {gainToDb} from "@moises-ai/lib-dsp"
+import {gainToDb} from "@opendaw/lib-dsp"
 import {DebugMenus} from "@/ui/menu/debug.ts"
 import {AutomationControl} from "../components/AutomationControl"
 import {DragAndDrop} from "../DragAndDrop"
-import {Events, Html} from "@moises-ai/lib-dom"
+import {Events, Html} from "@opendaw/lib-dom"
 import {TextTooltip} from "@/ui/surface/TextTooltip"
 import {AudioOutputSelector} from "./AudioOutputSelector"
 
@@ -167,7 +168,11 @@ export const ChannelStrip = ({lifecycle, service, adapter, compact}: Construct) 
                         hidden: !isFrozen
                     }).setTriggerProcedure(() => project.audioUnitFreeze.unfreeze(adapter)))
             }
-            if (!isOutput) {
+            if (isOutput) {
+                collector.addItems(
+                    MenuItem.default({label: "Auto-EQ..."})
+                        .setTriggerProcedure(() => AutoEqAction.run(service, adapter).catch(console.warn)))
+            } else {
                 collector.addItems(
                     MenuItem.default({label: `Delete '${adapter.input.label.unwrapOrElse("Untitled")}'`})
                         .setTriggerProcedure(() => editing.modify(() => project.api.deleteAudioUnit(adapter.box))))

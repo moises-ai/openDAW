@@ -3,6 +3,7 @@ import {StudioService} from "@/service/StudioService"
 import {
     DefaultObservableValue,
     Errors,
+    isDefined,
     Lifecycle,
     Procedure,
     RuntimeNotifier,
@@ -10,13 +11,13 @@ import {
     StringComparator,
     TimeSpan,
     UUID
-} from "@moises-ai/lib-std"
+} from "@opendaw/lib-std"
 import {Icon} from "@/ui/components/Icon"
-import {IconSymbol} from "@moises-ai/studio-enums"
+import {IconSymbol} from "@opendaw/studio-enums"
 import {Dialogs} from "@/ui/components/dialogs"
-import {Await, createElement, DomElement, Frag, Group} from "@moises-ai/lib-jsx"
-import {Files, Html} from "@moises-ai/lib-dom"
-import {Promises} from "@moises-ai/lib-runtime"
+import {Await, createElement, DomElement, Frag, Group, JsxValue} from "@opendaw/lib-jsx"
+import {Files, Html} from "@opendaw/lib-dom"
+import {Promises} from "@opendaw/lib-runtime"
 import {
     ContextMenu,
     FilePickerAcceptTypes,
@@ -24,7 +25,7 @@ import {
     ProjectMeta,
     ProjectSignals,
     ProjectStorage
-} from "@moises-ai/studio-core"
+} from "@opendaw/studio-core"
 import {SearchInput} from "@/ui/components/SearchInput"
 import {ThreeDots} from "@/ui/spinner/ThreeDots"
 import {installScrollbars} from "@/ui/components/Scrollbars"
@@ -35,9 +36,10 @@ type Construct = {
     service: StudioService
     lifecycle: Lifecycle
     select: Procedure<[UUID.Bytes, ProjectMeta]>
+    empty?: JsxValue // rendered inside the list when there are no projects (replaces the "No projects yet." label)
 }
 
-export const ProjectBrowser = ({service, lifecycle, select}: Construct) => {
+export const ProjectBrowser = ({service, lifecycle, select, empty}: Construct) => {
     const now = new Date().getTime()
     const filter = new DefaultObservableValue("")
     return (
@@ -64,7 +66,9 @@ export const ProjectBrowser = ({service, lifecycle, select}: Construct) => {
                            <div className="content">
                                <div className="list"
                                     onConnect={list => lifecycle.own(installScrollbars(list))}>
-                                   {projects
+                                   {projects.length === 0 && isDefined(empty)
+                                       ? empty
+                                       : projects
                                        .toSorted((a, b) => -StringComparator(a.meta.modified, b.meta.modified))
                                        .map(({uuid, meta}) => {
                                            const icon: DomElement = <Icon symbol={IconSymbol.Delete}

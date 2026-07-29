@@ -1,5 +1,5 @@
-import {DefaultObservableValue, Errors, Option, panic, RuntimeNotifier} from "@moises-ai/lib-std"
-import {AudioData, WavFile} from "@moises-ai/lib-dsp"
+import {assert, DefaultObservableValue, Errors, Option, panic, RuntimeNotifier} from "@opendaw/lib-std"
+import {AudioData, WavFile} from "@opendaw/lib-dsp"
 import {
     ExternalLib,
     FFmpegConverter,
@@ -7,12 +7,11 @@ import {
     OfflineEngineRenderer,
     ProjectMeta,
     ProjectProfile
-} from "@moises-ai/studio-core"
-import {Files} from "@moises-ai/lib-dom"
-import {Promises} from "@moises-ai/lib-runtime"
-import {ExportConfiguration} from "@moises-ai/studio-adapters"
+} from "@opendaw/studio-core"
+import {Files} from "@opendaw/lib-dom"
+import {Promises} from "@opendaw/lib-runtime"
+import {ExportConfiguration} from "@opendaw/studio-adapters"
 import {Dialogs} from "@/ui/components/dialogs"
-import {WasmEngine} from "@moises-ai/studio-core-wasm"
 
 export namespace Mixdowns {
     export const exportMixdown = async ({project: source, meta}: ProjectProfile): Promise<void> => {
@@ -25,7 +24,7 @@ export namespace Mixdowns {
             cancel: () => abortController.abort()
         })
         const result = await Promises.tryCatch(OfflineEngineRenderer
-            .start(project, Option.None, progress, abortController.signal, 48_000, WasmEngine.useForExports()))
+            .start(project, Option.None, progress, abortController.signal, 48_000))
         dialog.terminate()
         if (result.status === "rejected") {
             if (!Errors.isAbort(result.error)) {
@@ -76,7 +75,7 @@ export namespace Mixdowns {
             cancel: () => abortController.abort()
         })
         const {status, value, error: renderError} = await Promises.tryCatch(OfflineEngineRenderer
-            .start(project, Option.wrap(config), progress, abortController.signal, 48_000, WasmEngine.useForExports()))
+            .start(project, Option.wrap(config), progress, abortController.signal, 48_000))
         dialog.terminate()
         if (status === "rejected") {
             if (Errors.isAbort(renderError)) {return}
@@ -85,7 +84,7 @@ export namespace Mixdowns {
             return
         }
         const {status: zipStatus, error: zipError} = await Promises.tryCatch(
-            saveZipFile(value, meta, Object.values(config.stems ?? {}).map(({fileName}) => fileName)))
+            saveZipFile(value, meta, ExportConfiguration.stemFileNames(config)))
         if (zipStatus === "rejected") {
             console.warn(zipError)
             RuntimeNotifier.notify({message: "Export failed.", icon: "Warning"})
@@ -151,6 +150,10 @@ export namespace Mixdowns {
         }
         const dialog = RuntimeNotifier.progress({headline: "Creating Zip File..."})
         const numStems = audioData.numberOfChannels >> 1
+        // One name per rendered pair, or `trackNames[stemIndex]` quietly yields undefined and writes
+        // "undefined.wav" instead of failing (which is exactly what a missing metronome name did).
+        assert(trackNames.length === numStems,
+            () => `Expected ${numStems} stem names for the rendered pairs, got ${trackNames.length}`)
         const zip = new libResult.value()
         for (let stemIndex = 0; stemIndex < numStems; stemIndex++) {
             const l = audioData.frames[stemIndex * 2]
@@ -182,7 +185,7 @@ export namespace Mixdowns {
 
     const loadFFmepg = async (): Promise<FFmpegWorker> => {
         const {FFmpegWorker} = await Promises.guardedRetry(() =>
-            import("@moises-ai/studio-core/FFmpegWorker"), (_, count) => count < 60)
+            import("@opendaw/studio-core/FFmpegWorker"), (_, count) => count < 60)
         const progress = new DefaultObservableValue(0.0)
         const progressDialog = RuntimeNotifier.progress({headline: "Loading FFmpeg...", progress})
         const {status, value, error} = await Promises.tryCatch(FFmpegWorker.load(value => progress.setValue(value)))

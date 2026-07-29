@@ -12,11 +12,11 @@ import {
     RuntimeNotifier,
     Strings,
     UUID
-} from "@moises-ai/lib-std"
-import {Promises} from "@moises-ai/lib-runtime"
-import {Files} from "@moises-ai/lib-dom"
-import {Box, IndexedBox} from "@moises-ai/lib-box"
-import {DeviceBoxAdapter, DeviceBoxUtils, Devices, EffectDeviceBoxAdapter, InstrumentFactories, PresetDecoder, PresetEncoder, PresetHeader} from "@moises-ai/studio-adapters"
+} from "@opendaw/lib-std"
+import {Promises} from "@opendaw/lib-runtime"
+import {Files} from "@opendaw/lib-dom"
+import {Box, IndexedBox} from "@opendaw/lib-box"
+import {DeviceBoxAdapter, DeviceBoxUtils, DeviceHost, Devices, EffectDeviceBoxAdapter, InstrumentFactories, PresetDecoder, PresetEncoder, PresetHeader} from "@opendaw/studio-adapters"
 import {
     AudioEffectChainPresetMeta,
     AudioEffectPresetMeta,
@@ -32,9 +32,9 @@ import {
     PresetStorage,
     Project,
     RackPresetMeta
-} from "@moises-ai/studio-core"
+} from "@opendaw/studio-core"
 import {OpenPresetAPI} from "@/opendaw-api"
-import {AudioUnitBox} from "@moises-ai/studio-boxes"
+import {AudioUnitBox} from "@opendaw/studio-boxes"
 import {DefaultInstrumentFactory} from "@/ui/defaults/DefaultInstrumentFactory"
 import {AnyDragData} from "@/ui/AnyDragData"
 import {PresetDialogs} from "@/ui/browse/PresetDialogs"
@@ -210,15 +210,27 @@ export class PresetService {
             if (!Devices.isEffect(adapter)) {return}
             const effect = adapter as EffectDeviceBoxAdapter
             const insertIndex = effect.indexField.getValue()
+            const accepts = entry.category === "midi-effect" ? "midi" : "audio"
             const chainKind = entry.category === "midi-effect"
                 ? PresetHeader.ChainKind.Midi
                 : PresetHeader.ChainKind.Audio
+            // The effect's OWN host chain, which is the composite branch cell for a nested effect — NOT the audio
+            // unit. Targeting the unit would re-home the replacement onto the parent chain and rip it out (#report).
+            const targetField = DeviceHost.chainFieldOf(effect.deviceHost(), accepts)
+            if (targetField.isEmpty()) {
+                RuntimeNotifier.notify({message: "Cannot apply preset.", icon: "Warning"})
+                return
+            }
             this.project.editing.modify(() => {
-                Devices.deleteEffectDevices([effect])
-                const attempt = PresetDecoder.insertEffectChain(bytes, audioUnitBox, insertIndex, chainKind)
+                // Insert first, delete the replaced effect only on success. insertEffectChain validates before
+                // mutating, so a corrupt preset returns a failure without touching the graph; deleting first would
+                // commit the delete (modify only rolls back on a throw) and leave a detached effect behind (#1015).
+                const attempt = PresetDecoder.insertEffectChain(bytes, targetField.unwrap(`${accepts} chain`), insertIndex, chainKind)
                 if (attempt.isFailure()) {
                     RuntimeNotifier.notify({message: "Cannot apply preset.", icon: "Warning"})
+                    return
                 }
+                Devices.deleteEffectDevices([effect])
             })
             this.project.loadScriptDevices()
         } else {
@@ -262,18 +274,17 @@ export class PresetService {
         }
         audioUnitOption.ifSome(vertex => {
             const deviceHost = this.project.boxAdapters.adapterFor(vertex.box, Devices.isHost)
-            if (kind === "midi-effect" && deviceHost.inputAdapter.mapOr(input => input.accepts !== "midi", true)) {
+            const accepts = kind === "audio-effect" ? "audio" : kind === "midi-effect" ? "midi" : panic(`Unknown ${kind}`)
+            if (!DeviceHost.takesEffect(deviceHost, accepts)) {
                 RuntimeNotifier.notify({
-                    message: "The selected audio unit does not have a midi input.",
+                    message: accepts === "midi"
+                        ? "The selected target does not accept midi effects."
+                        : "The selected target does not accept audio effects.",
                     icon: "Info"
                 })
                 return
             }
-            const field = kind === "audio-effect"
-                ? deviceHost.audioEffects.field()
-                : kind === "midi-effect"
-                    ? deviceHost.midiEffects.field()
-                    : panic(`Unknown ${kind}`)
+            const field = DeviceHost.chainFieldOf(deviceHost, accepts).unwrap(`${accepts} chain`)
             this.project.editing.modify(() => factory.create(this.project, field, field.pointerHub.incoming().length))
         })
     }
@@ -796,16 +807,22 @@ export class PresetService {
             }
             const host = this.project.boxAdapters.adapterFor(editing.unwrap().box, Devices.isHost)
             const isMidi = entry.category === "midi-effect" || entry.category === "midi-effect-chain"
-            if (isMidi && host.inputAdapter.mapOr(input => input.accepts !== "midi", true)) {
-                RuntimeNotifier.notify({message: "The selected audio unit does not accept MIDI.", icon: "Info"})
+            const accepts = isMidi ? "midi" : "audio"
+            if (!DeviceHost.takesEffect(host, accepts)) {
+                RuntimeNotifier.notify({
+                    message: isMidi
+                        ? "The selected target does not accept MIDI."
+                        : "The selected target does not accept audio effects.",
+                    icon: "Info"
+                })
                 return
             }
-            const field = isMidi ? host.midiEffects.field() : host.audioEffects.field()
+            const field = DeviceHost.chainFieldOf(host, accepts).unwrap(`${accepts} chain`)
             const insertIndex = field.pointerHub.incoming().length
             const chainKind = isMidi ? PresetHeader.ChainKind.Midi : PresetHeader.ChainKind.Audio
             this.project.editing.modify(() => {
                 const attempt = PresetDecoder.insertEffectChain(
-                    loaded.value, host.audioUnitBoxAdapter().box, insertIndex, chainKind)
+                    loaded.value, field, insertIndex, chainKind)
                 if (attempt.isFailure()) {
                     RuntimeNotifier.notify({message: "Cannot apply preset.", icon: "Warning"})
                 }

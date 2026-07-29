@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.0.102](https://github.com/andremichelle/openDAW/compare/@opendaw/studio-boxes@0.0.101...@opendaw/studio-boxes@0.0.102) (2026-07-29)
+
+**Note:** Version bump only for package @opendaw/studio-boxes
+
+## [0.0.101](https://github.com/andremichelle/openDAW/compare/@opendaw/studio-boxes@0.0.100...@opendaw/studio-boxes@0.0.101) (2026-07-23)
+
+**Note:** Version bump only for package @opendaw/studio-boxes
+
+## [0.0.100](https://github.com/andremichelle/openDAW/compare/@opendaw/studio-boxes@0.0.99...@opendaw/studio-boxes@0.0.100) (2026-07-22)
+
+**Note:** Version bump only for package @opendaw/studio-boxes
+
+## [0.0.99](https://github.com/andremichelle/openDAW/compare/@opendaw/studio-boxes@0.0.98...@opendaw/studio-boxes@0.0.99) (2026-07-16)
+
+**Note:** Version bump only for package @opendaw/studio-boxes
+
+## [0.0.98](https://github.com/andremichelle/openDAW/compare/@opendaw/studio-boxes@0.0.97...@opendaw/studio-boxes@0.0.98) (2026-07-15)
+
+**Note:** Version bump only for package @opendaw/studio-boxes
+
 ## [0.0.97](https://github.com/andremichelle/openDAW/compare/@opendaw/studio-boxes@0.0.96...@opendaw/studio-boxes@0.0.97) (2026-07-14)
 
 **Note:** Version bump only for package @opendaw/studio-boxes
